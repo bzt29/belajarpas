@@ -37,7 +37,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 - [x] Tahap 1 — Fondasi Next.js dan empat route tersedia; build statis berhasil.
 - [x] Tahap 2 — Konten, validasi, dan logika penilaian beserta unit test selesai.
 - [x] Tahap 3 — Landing page dan komponen bersama selesai.
-- [ ] Tahap 4 — Alur kuis dan state selesai.
+- [x] Tahap 4 — Alur kuis dan state selesai.
 - [ ] Tahap 5 — Formulir, hasil, dan guard selesai.
 - [ ] Tahap 6 — Pengujian alur, aksesibilitas, dan tampilan selesai.
 - [ ] Tahap 7 — Demo, screenshot, dan dokumentasi pengumpulan tersedia.
@@ -425,6 +425,22 @@ Hasil verifikasi Tahap 3:
 - Arahkan ke formulir hanya setelah delapan jawaban lengkap.
 
 **Selesai ketika:** pengguna dapat menjawab, mundur, mengubah jawaban, dan melanjutkan tanpa kehilangan pilihan.
+
+**Status implementasi:** selesai. `QuizProvider` dipasang pada root layout dan menyimpan jawaban, indeks pertanyaan, serta peserta dalam memori melalui reducer. `QuizFlow` menampilkan satu dari delapan pertanyaan, radio native dengan satu pilihan, posisi pertanyaan, jumlah jawaban, dan navigasi. Pilihan tidak memindahkan pertanyaan secara otomatis. Tombol lanjut aktif setelah jawaban dipilih; tombol terakhir menuju `/data-diri` hanya ketika delapan jawaban valid sudah lengkap.
+
+Seluruh CTA `Mulai Kuis` memakai `StartQuizLink` untuk mengosongkan sesi, termasuk ketika CTA diklik pada route kuis yang sama. Navigasi biasa dan Browser Back mempertahankan jawaban serta posisi, sedangkan refresh memulai sesi kosong. Mengganti jawaban mengosongkan peserta; memilih jawaban yang sama tidak menghapusnya.
+
+Antarmuka untuk Tahap 5: `useQuiz()` menyediakan `state`, `answerQuestion`, `setQuestionIndex`, `submitParticipant`, dan `restart`. Reducer menerima peserta yang valid dan sudah di-trim hanya setelah delapan jawaban lengkap. Formulir, hasil, dan guard akses langsung tetap belum dibuat; route `/data-diri` dan `/hasil` masih sementara.
+
+Hasil verifikasi Tahap 4:
+
+- `npm test` lulus: 4 file, 37 unit test, termasuk 15 pengujian reducer baru.
+- `npm run lint`, `npm run typecheck`, dan build statis lokal lulus.
+- `npm run test:e2e` lulus: 16 pengujian Chromium, termasuk 8 pengujian baru untuk kuis, pilihan tunggal, navigasi, ketiga CTA, reset pada route yang sama, refresh, dan keyboard pada lebar 360 px.
+- Build dengan `GITHUB_PAGES=true` lulus. Alur delapan jawaban hingga `/belajarpas/data-diri/`, Browser Back, dan reset sesi diperiksa langsung di Chromium pada prefix `/belajarpas`, tanpa console error atau pageerror.
+- Tangkapan layar kuis 360x800 dan 1440x900 diperiksa langsung. Fokus berpindah ke judul pertanyaan saat pertanyaan berubah, dan layar mobile tidak mengalami scroll horizontal.
+
+Tahap 5–7 belum dikerjakan. Perubahan tahap sebelumnya di folder kerja dipertahankan.
 
 ### Tahap 5 — Formulir, hasil, dan guard
 

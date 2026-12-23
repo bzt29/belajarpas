@@ -4,9 +4,11 @@ Aplikasi mini berbahasa Indonesia untuk siswa SMA dan mahasiswa yang sedang dike
 
 ## Status
 
-Tahap 0 sampai Tahap 3 selesai. Landing page `/` dan komponen bersama sudah tersedia di `src/components`. Empat route (`/`, `/kuis`, `/data-diri`, `/hasil`) memakai layout bersama dan dapat diekspor menjadi HTML statis. Data pertanyaan, deskripsi/tips kategori, logika penilaian, validasi formulir, dan unit test tersedia di `src/features/quiz`.
+Tahap 0 sampai Tahap 4 selesai. Landing page `/` dan komponen bersama sudah tersedia di `src/components`. Empat route (`/`, `/kuis`, `/data-diri`, `/hasil`) memakai layout bersama dan dapat diekspor menjadi HTML statis. Data pertanyaan, deskripsi/tips kategori, logika penilaian, validasi formulir, state kuis, dan unit test tersedia di `src/features/quiz`.
 
-Provider/reducer kuis, pertanyaan interaktif, formulir, halaman hasil sebenarnya, guard route, deployment, serta screenshot pengumpulan mengikuti tahap berikutnya. Halaman `/kuis`, `/data-diri`, dan `/hasil` masih sementara dan menyatakan keterbatasan ini secara langsung.
+Halaman `/kuis` sudah interaktif: satu pertanyaan per layar, pilihan tunggal, indikator posisi, serta tombol maju dan mundur yang mempertahankan jawaban. Setelah delapan jawaban lengkap, tombol terakhir membuka `/data-diri`. Ketiga CTA “Mulai Kuis” selalu memulai sesi kosong. Navigasi biasa mempertahankan sesi, sedangkan refresh menghapus progres.
+
+Formulir, halaman hasil sebenarnya, guard route, deployment, serta screenshot pengumpulan mengikuti tahap berikutnya. Halaman `/data-diri` dan `/hasil` masih sementara; guard akses langsung baru dikerjakan pada Tahap 5.
 
 ## Rencana implementasi
 
@@ -19,7 +21,7 @@ Rencana mencakup spesifikasi landing page, empat route, isi 8 pertanyaan, penila
 
 - Next.js 16.5.3 App Router dan TypeScript strict.
 - Tailwind CSS dengan desain modern ceria.
-- React 19.3.1; state kuis dengan Context dan reducer direncanakan untuk Tahap 4.
+- React 19.3.1 dengan Context dan reducer; jawaban serta peserta hanya berada dalam memori.
 - Vitest untuk unit test dan Playwright Chromium untuk smoke test route.
 - Static export dan GitHub Pages.
 - Node.js 22 dan npm.
@@ -58,7 +60,7 @@ Buka [localhost:4173](http://localhost:4173). Preview menyajikan folder `out`; `
 | `npm run lint` | Memeriksa kode dengan ESLint CLI |
 | `npm run typecheck` | Menyiapkan tipe route Next.js dan memeriksa TypeScript |
 | `npm test` | Menjalankan unit test di dalam `src` |
-| `npm run test:e2e` | Membuat build baru lalu memeriksa route dan landing page di Chromium |
+| `npm run test:e2e` | Membuat build baru lalu memeriksa route, landing page, dan alur kuis di Chromium |
 
 Unit test logika kuis berada di `src/features/quiz/*.test.ts`. Vitest hanya mencari unit test dalam `src`, sehingga tidak menjalankan test Playwright.
 
@@ -89,6 +91,16 @@ Konfigurasi ini menambahkan prefix `/belajarpas` pada route dan aset. Build loka
 
 Pada npm 9, beberapa plugin bawaan ESLint Next.js menampilkan peringatan rentang peer dependency untuk ESLint 10. Instalasi `npm ci` tetap berhasil dan pemeriksaan lint lulus menggunakan versi dari lockfile.
 
+### Pemeriksaan Tahap 4
+
+- Lint, TypeScript, dan build statis lokal lulus.
+- Seluruh 37 unit test lulus, termasuk penggantian jawaban, pengosongan peserta, navigasi, validasi peserta, dan reset sesi pada reducer.
+- Seluruh 16 pengujian Playwright Chromium lulus. Pengujian baru mencakup penyelesaian delapan pertanyaan, penyimpanan pilihan saat mundur, reset ketiga CTA, reset pada route yang sama, refresh, dan penggunaan keyboard pada lebar 360 px.
+- Build dengan prefix GitHub Pages `/belajarpas` dan alur lengkap kuis menuju halaman data diri berhasil diperiksa di Chromium, tanpa console error atau pageerror.
+- Tampilan kuis mobile 360x800 dan desktop 1440x900 diperiksa langsung. Fokus mengikuti perubahan pertanyaan dan tidak ada scroll horizontal pada pemeriksaan mobile.
+
+API state untuk kelanjutan Tahap 5 tersedia melalui `useQuiz()`: `state`, `answerQuestion`, `setQuestionIndex`, `submitParticipant`, dan `restart`. Mengubah jawaban menghapus peserta yang pernah dikirim; mengulang pilihan yang sama mempertahankan peserta. `submitParticipant` memeriksa kelengkapan jawaban dan validasi data sebelum menyimpannya dalam memori. UI formulir dan hasil belum tersedia.
+
 ## Proses dan tools
 
 Perencanaan dan fondasi aplikasi dikerjakan dengan bantuan Codex. Tools yang digunakan: Git, GitHub CLI, Node.js, npm, create-next-app 16.5.3, TypeScript, ESLint, Vitest, serta Playwright. Dokumentasi resmi Next.js dan panduan yang disertakan dalam package Next.js digunakan untuk memeriksa konfigurasi.
@@ -99,6 +111,10 @@ Instruksi awal pengguna untuk Tahap 1:
 
 > /home/bezethade/Documents/project/belajarpas/docs/PLAN.md — oke lanjutkan tahap 1 nya duluu
 
-Implementasi mengikuti prompt utama dan instruksi satu tahap dalam [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap berikutnya adalah alur kuis dan state; belum dikerjakan pada perubahan ini.
+Instruksi pengguna untuk Tahap 4:
+
+> okee lanjut tahap 4 sekarang /home/bezethade/Documents/project/belajarpas/docs/PLAN.md
+
+Implementasi mengikuti prompt utama dan instruksi satu tahap dalam [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap berikutnya adalah formulir, hasil, dan guard; belum dikerjakan pada perubahan ini.
 
 BelajarPas adalah produk fiktif untuk demonstrasi.

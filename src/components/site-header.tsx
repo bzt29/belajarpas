@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ButtonLink } from "./button";
+import { StartQuizLink } from "@/features/quiz/start-quiz-link";
 
 export function SiteHeader() {
   return (
@@ -21,9 +21,9 @@ export function SiteHeader() {
           >
             Cara Kerja
           </Link>
-          <ButtonLink href="/kuis" size="sm" className="whitespace-nowrap">
+          <StartQuizLink size="sm" className="whitespace-nowrap">
             Mulai Kuis
-          </ButtonLink>
+          </StartQuizLink>
         </nav>
       </div>
     </header>

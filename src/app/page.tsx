@@ -4,6 +4,7 @@ import { HeroStudyIllustration } from "@/components/hero-study-illustration";
 import { LearningStyleMotif } from "@/components/learning-style-motif";
 import { STYLE_DETAILS } from "@/features/quiz/data";
 import { LEARNING_STYLES, type LearningStyle } from "@/features/quiz/types";
+import { StartQuizLink } from "@/features/quiz/start-quiz-link";
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -63,7 +64,7 @@ export default function HomePage() {
             coba.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-            <ButtonLink href="/kuis">Mulai Kuis</ButtonLink>
+            <StartQuizLink>Mulai Kuis</StartQuizLink>
             <ButtonLink href="#cara-kerja" variant="secondary">
               Lihat Cara Kerja
             </ButtonLink>
@@ -221,9 +222,9 @@ export default function HomePage() {
               Kerjakan dalam satu sesi tanpa perlu membuat akun.
             </p>
           </div>
-          <ButtonLink href="/kuis" variant="accent" className="self-start sm:self-center">
+          <StartQuizLink variant="accent" className="self-start sm:self-center">
             Mulai Kuis
-          </ButtonLink>
+          </StartQuizLink>
         </div>
       </section>
     </div>

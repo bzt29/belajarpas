@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { QuizProvider } from "@/features/quiz/provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,15 +27,17 @@ export default function RootLayout({
         >
           Lewati ke konten utama
         </a>
-        <SiteHeader />
-        <main
-          id="konten-utama"
-          tabIndex={-1}
-          className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8 sm:px-6 sm:py-12"
-        >
-          {children}
-        </main>
-        <SiteFooter />
+        <QuizProvider>
+          <SiteHeader />
+          <main
+            id="konten-utama"
+            tabIndex={-1}
+            className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8 sm:px-6 sm:py-12"
+          >
+            {children}
+          </main>
+          <SiteFooter />
+        </QuizProvider>
       </body>
     </html>
   );
