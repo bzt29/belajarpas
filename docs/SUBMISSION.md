@@ -23,7 +23,7 @@ Halaman penjualan yang sudah dapat dibuka: [Landing page BelajarPas](https://bzt
 
 **Alur pengunjung:** membuka landing page → melihat judul dan tombol awal → mengenali masalah → memahami manfaat → membaca cara kerja dan FAQ → menekan **“Mulai Kuis”** → masuk ke pertanyaan pertama. Penempatan tombol di bagian atas dan akhir memungkinkan pengunjung memulai ketika sudah siap.
 
-**Catatan tampilan HP:** gunakan satu kolom, teks dasar 16 px, kartu yang membungkus sesuai lebar layar, dan tombol setinggi minimal 44 px. Pengantar dan tombol awal tampil sebelum ilustrasi; halaman diperiksa pada lebar 360 px agar tidak terjadi scroll horizontal.
+**Catatan tampilan HP:** gunakan satu kolom, teks isi 14 px, judul utama 24 px, dan teks tombol sekitar 13 px agar tampil proporsional. Field isian tetap 16 px dan area sentuh tombol minimal 44 px. Padding kartu serta jarak antarbagian dirapatkan. Pengantar dan tombol awal tampil sebelum ilustrasi; halaman diperiksa pada lebar 360 px agar tidak terjadi scroll horizontal.
 
 ## Tiga tangkapan layar
 

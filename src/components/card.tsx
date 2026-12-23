@@ -11,9 +11,9 @@ const RADIUS_CLASSES: Record<CardRadius, string> = {
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
   none: "",
-  sm: "p-5",
-  md: "p-6",
-  lg: "p-6 sm:p-8",
+  sm: "p-4 sm:p-5",
+  md: "p-4 sm:p-6",
+  lg: "p-5 sm:p-8",
 };
 
 type CardProps = {

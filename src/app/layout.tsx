@@ -32,7 +32,7 @@ export default function RootLayout({
           <main
             id="konten-utama"
             tabIndex={-1}
-            className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8 sm:px-6 sm:py-12"
+            className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-6 sm:px-6 sm:py-12"
           >
             {children}
           </main>

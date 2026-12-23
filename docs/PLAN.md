@@ -96,7 +96,7 @@ Jangan membuat testimoni, jumlah pengguna, logo mitra, atau klaim keberhasilan y
 
 **Alur pengunjung (syarat 3B):** buka landing page → lihat judul dan CTA awal → kenali masalah → pahami manfaat → baca cara kerja/FAQ → tekan “Mulai Kuis” → masuk pertanyaan pertama. CTA ditempatkan di header, pengantar, dan penutup, semuanya menuju kuis.
 
-**Catatan HP (syarat 3B):** tata letak satu kolom, pengantar dan CTA sebelum ilustrasi, teks dasar 16 px, tombol minimal 44 px, dan tanpa scroll horizontal pada lebar 360 px. Kerangka siap dikumpulkan tersedia pada bagian 3B dalam `docs/SUBMISSION.md`.
+**Catatan HP (syarat 3B):** tata letak satu kolom, pengantar dan CTA sebelum ilustrasi, teks isi 14 px, judul utama 24 px, teks tombol sekitar 13 px, dan area sentuh tombol minimal 44 px. Field isian tetap 16 px. Padding kartu serta jarak antarbagian dirapatkan, tanpa scroll horizontal pada lebar 360 px. Kerangka siap dikumpulkan tersedia pada bagian 3B dalam `docs/SUBMISSION.md`.
 
 ### 2.3 Halaman kuis
 

@@ -71,7 +71,7 @@ const FAQ_ITEMS = [
 
 export default function HomePage() {
   return (
-    <div className="space-y-16 sm:space-y-24">
+    <div className="space-y-10 sm:space-y-24">
       <section className="grid grid-cols-1 items-center gap-10 pt-2 lg:grid-cols-12 lg:gap-12 lg:pt-6">
         <div className="lg:col-span-7">
           <h1 className="max-w-xl text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">

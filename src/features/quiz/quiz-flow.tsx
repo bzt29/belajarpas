@@ -92,7 +92,7 @@ export function QuizFlow() {
                 return (
                   <label
                     key={option.style}
-                    className={`flex min-h-16 cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 ${
+                    className={`flex min-h-16 cursor-pointer items-start gap-3 rounded-2xl border-2 p-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo-600 sm:p-4 ${
                       selected
                         ? "border-indigo-600 bg-indigo-50"
                         : "border-slate-200 bg-white hover:border-slate-400"

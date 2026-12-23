@@ -23,7 +23,7 @@ export function TextField({
     undefined;
 
   const inputClasses = [
-    "mt-2 block min-h-11 w-full scroll-mb-24 rounded-xl border bg-white px-4 py-2.5 text-base text-slate-900 placeholder:text-slate-500 transition-colors duration-150 motion-reduce:transition-none",
+    "mt-2 block min-h-11 w-full scroll-mb-24 rounded-xl border bg-white px-3 py-2 text-[16px] text-slate-900 placeholder:text-slate-500 transition-colors duration-150 motion-reduce:transition-none sm:px-4 sm:py-2.5 sm:text-base",
     error
       ? "border-red-700 bg-red-50/40"
       : "border-slate-500 hover:border-slate-700",
