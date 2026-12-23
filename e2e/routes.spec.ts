@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const routes = [
   { path: "/", heading: "Kenali cara belajar yang terasa pas buatmu." },

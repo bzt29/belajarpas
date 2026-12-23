@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { QUIZ_QUESTIONS } from "../src/features/quiz/data";
 
 test("pilihan tunggal, tombol lanjut, dan navigasi sebelumnya menjaga jawaban", async ({

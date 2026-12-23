@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { completeQuiz, submitParticipant } from "./helpers/quiz";
 
 test("formulir menampilkan error, memfokuskan field invalid, dan memangkas spasi", async ({ page }) => {

@@ -39,7 +39,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 - [x] Tahap 3 — Landing page dan komponen bersama selesai.
 - [x] Tahap 4 — Alur kuis dan state selesai.
 - [x] Tahap 5 — Formulir, hasil, dan guard selesai.
-- [ ] Tahap 6 — Pengujian alur, aksesibilitas, dan tampilan selesai.
+- [x] Tahap 6 — Pengujian alur, aksesibilitas, dan tampilan selesai.
 - [ ] Tahap 7 — Demo, screenshot, dan dokumentasi pengumpulan tersedia.
 
 ## 2. Spesifikasi produk dan desain
@@ -477,6 +477,21 @@ Tahap 6 dan Tahap 7 belum dikerjakan pada commit ini.
 
 **Selesai ketika:** seluruh kriteria penerimaan terpenuhi.
 
+**Status implementasi:** selesai untuk kriteria fungsional dan pemeriksaan lokal. Suite browser diperluas dengan 12 skenario penerimaan dan fixture audit runtime otomatis pada seluruh test. Pemeriksaan error field dibatasi pada konten utama agar pengumuman navigasi bawaan Next.js tidak ikut dihitung sebagai error formulir.
+
+Hasil verifikasi Tahap 6:
+
+- Lint, TypeScript, dan 37 unit test lulus. Suite final Playwright Chromium lulus: 33 test.
+- Ketiga kategori, tiga tips sesuai kategori, distribusi skor, serta seri 4–4–0 dan 3–3–2 diperiksa melalui alur browser penuh.
+- Alur kuis, formulir, hasil, dan pengulangan berhasil diselesaikan menggunakan keyboard. Fokus pertanyaan dan field invalid diperiksa.
+- Landing page, formulir dengan error, serta hasil diperiksa pada 360x800, 768x1024, dan 1440x900. Nama 80 karakter tetap membungkus tanpa scroll horizontal; kontrol formulir memiliki tinggi minimal 44 px. Tangkapan layar diperiksa langsung.
+- Seluruh test mengaudit console error, pageerror, dan hydration warning browser; tidak ditemukan pada suite yang lulus.
+- Skenario data dummy memeriksa bahwa nama dirender sebagai teks, email tidak muncul pada hasil/URL, isian tidak terkirim melalui request halaman, serta cookies/localStorage/sessionStorage tetap kosong.
+- Refresh formulir/hasil, perubahan jawaban, pengulangan sesi, Browser Back setelah mengulang, dan jawaban yang tidak berubah diperiksa.
+- Build statis lokal dan build dengan `GITHUB_PAGES=true` lulus. Pada prefix `/belajarpas`, tiga kategori dan dua pola seri diuji langsung di Chromium, termasuk validasi, guard, tips/distribusi, restart/history, dan refresh hasil tanpa console error atau pageerror.
+
+Tahap 7 tetap belum dikerjakan: belum ada deployment atau tautan demo aktif, dan paket screenshot/dokumentasi pengumpulan belum diterbitkan. Commit Tahap 5 dan Tahap 6 dibuat terpisah secara lokal tanpa push.
+
 ### Tahap 7 — Demo dan dokumentasi pengumpulan
 
 Konfigurasi Next.js:
@@ -615,14 +630,14 @@ Lakukan pemeriksaan tampilan pada ukuran **360 × 800**, **768 × 1024**, dan **
 
 **Untuk aplikasi pada implementasi lanjutan:**
 
-- [ ] Landing page sesuai desain dan seluruh CTA berfungsi.
-- [ ] Terdapat tepat 8 pertanyaan dengan pilihan tunggal.
-- [ ] Pengguna dapat kembali dan mengubah jawaban.
-- [ ] Formulir wajib diisi sebelum hasil tampil.
-- [ ] Ketiga kategori, aturan seri, dan tips berfungsi sesuai rencana.
-- [ ] Tidak ada backend atau penyimpanan data peserta.
-- [ ] Lint, typecheck, unit test, pengujian browser, dan build lulus.
-- [ ] Tampilan mobile dan navigasi keyboard diperiksa.
+- [x] Landing page sesuai desain dan seluruh CTA berfungsi.
+- [x] Terdapat tepat 8 pertanyaan dengan pilihan tunggal.
+- [x] Pengguna dapat kembali dan mengubah jawaban.
+- [x] Formulir wajib diisi sebelum hasil tampil.
+- [x] Ketiga kategori, aturan seri, dan tips berfungsi sesuai rencana.
+- [x] Tidak ada backend atau penyimpanan data peserta.
+- [x] Lint, typecheck, unit test, pengujian browser, dan build lulus.
+- [x] Tampilan mobile dan navigasi keyboard diperiksa.
 - [ ] Demo GitHub Pages dapat dicoba.
 - [ ] Tiga screenshot dan dokumentasi proses tersedia.
-- [ ] Status penyelesaian dilaporkan sesuai kondisi sebenarnya.
+- [x] Status penyelesaian dilaporkan sesuai kondisi sebenarnya.
