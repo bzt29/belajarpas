@@ -60,7 +60,7 @@ test("delapan jawaban lengkap membuka data diri dan Browser Back mempertahankan 
   }
 
   await expect(page).toHaveURL("http://127.0.0.1:4173/data-diri/");
-  await expect(page.getByRole("heading", { level: 1, name: "Data Diri" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Satu langkah lagi untuk melihat hasilmu." })).toBeVisible();
   await page.goBack();
   await expect(page.getByText("Pertanyaan 8 dari 8", { exact: true })).toBeVisible();
   await expect(page.getByText("8 dari 8 terjawab", { exact: true })).toBeVisible();

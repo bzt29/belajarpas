@@ -4,11 +4,13 @@ Aplikasi mini berbahasa Indonesia untuk siswa SMA dan mahasiswa yang sedang dike
 
 ## Status
 
-Tahap 0 sampai Tahap 4 selesai. Landing page `/` dan komponen bersama sudah tersedia di `src/components`. Empat route (`/`, `/kuis`, `/data-diri`, `/hasil`) memakai layout bersama dan dapat diekspor menjadi HTML statis. Data pertanyaan, deskripsi/tips kategori, logika penilaian, validasi formulir, state kuis, dan unit test tersedia di `src/features/quiz`.
+Tahap 0 sampai Tahap 5 selesai. Landing page `/` dan komponen bersama sudah tersedia di `src/components`. Empat route (`/`, `/kuis`, `/data-diri`, `/hasil`) memakai layout bersama dan dapat diekspor menjadi HTML statis. Data pertanyaan, penilaian, state, formulir, hasil, guard, dan unit test tersedia di `src/features/quiz`.
 
 Halaman `/kuis` sudah interaktif: satu pertanyaan per layar, pilihan tunggal, indikator posisi, serta tombol maju dan mundur yang mempertahankan jawaban. Setelah delapan jawaban lengkap, tombol terakhir membuka `/data-diri`. Ketiga CTA “Mulai Kuis” selalu memulai sesi kosong. Navigasi biasa mempertahankan sesi, sedangkan refresh menghapus progres.
 
-Formulir, halaman hasil sebenarnya, guard route, deployment, serta screenshot pengumpulan mengikuti tahap berikutnya. Halaman `/data-diri` dan `/hasil` masih sementara; guard akses langsung baru dikerjakan pada Tahap 5.
+Formulir `/data-diri` memvalidasi nama dan email dummy sebelum menampilkan hasil. Halaman `/hasil` menyapa peserta dan menampilkan kategori utama, tiga tips, distribusi jawaban, serta penjelasan jika skor seri. Guard mengarahkan sesi tanpa jawaban lengkap ke kuis dan hasil tanpa peserta valid ke formulir. Mengubah jawaban mewajibkan formulir diisi ulang; “Ulangi Kuis” menghapus seluruh sesi.
+
+Pengujian menyeluruh Tahap 6, deployment, dan dokumentasi pengumpulan Tahap 7 mengikuti tahap berikutnya.
 
 ## Rencana implementasi
 
@@ -99,7 +101,14 @@ Pada npm 9, beberapa plugin bawaan ESLint Next.js menampilkan peringatan rentang
 - Build dengan prefix GitHub Pages `/belajarpas` dan alur lengkap kuis menuju halaman data diri berhasil diperiksa di Chromium, tanpa console error atau pageerror.
 - Tampilan kuis mobile 360x800 dan desktop 1440x900 diperiksa langsung. Fokus mengikuti perubahan pertanyaan dan tidak ada scroll horizontal pada pemeriksaan mobile.
 
-API state untuk kelanjutan Tahap 5 tersedia melalui `useQuiz()`: `state`, `answerQuestion`, `setQuestionIndex`, `submitParticipant`, dan `restart`. Mengubah jawaban menghapus peserta yang pernah dikirim; mengulang pilihan yang sama mempertahankan peserta. `submitParticipant` memeriksa kelengkapan jawaban dan validasi data sebelum menyimpannya dalam memori. UI formulir dan hasil belum tersedia.
+API state tersedia melalui `useQuiz()`: `state`, `answerQuestion`, `setQuestionIndex`, `submitParticipant`, dan `restart`. Mengubah jawaban menghapus peserta yang pernah dikirim; mengulang pilihan yang sama mempertahankan peserta. `submitParticipant` memeriksa kelengkapan jawaban dan validasi data sebelum menyimpannya dalam memori. UI formulir dan hasil menggunakan API ini sejak Tahap 5.
+
+### Pemeriksaan Tahap 5
+
+- Lint, TypeScript, 37 unit test, dan build statis lulus.
+- Seluruh 21 pengujian Playwright Chromium lulus, termasuk error formulir, fokus invalid pertama, pemangkasan spasi, hasil/tips/distribusi, pengulangan, refresh hasil, perubahan jawaban yang mewajibkan formulir ulang, dan tombol kembali ke pertanyaan kedelapan.
+- Akses langsung ke formulir atau hasil tanpa sesi diarahkan ke kuis; halaman hasil tidak dirender sebelum syaratnya terpenuhi.
+- Nama dirender sebagai teks React; email tidak ditampilkan pada hasil atau disertakan dalam URL. Tidak ada endpoint atau penyimpanan data baru.
 
 ## Proses dan tools
 
@@ -115,6 +124,10 @@ Instruksi pengguna untuk Tahap 4:
 
 > okee lanjut tahap 4 sekarang /home/bezethade/Documents/project/belajarpas/docs/PLAN.md
 
-Implementasi mengikuti prompt utama dan instruksi satu tahap dalam [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap berikutnya adalah formulir, hasil, dan guard; belum dikerjakan pada perubahan ini.
+Instruksi pengguna untuk Tahap 5 dan 6:
+
+> selanjutnya kerjakan tahap 5 dan 6 kemudian commit per tahap
+
+Implementasi mengikuti [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap 5 sudah selesai; pengujian menyeluruh Tahap 6 dan deployment/dokumentasi Tahap 7 menyusul. Setiap tahap dibuat sebagai commit tersendiri tanpa push.
 
 BelajarPas adalah produk fiktif untuk demonstrasi.

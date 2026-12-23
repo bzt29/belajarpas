@@ -38,7 +38,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 - [x] Tahap 2 — Konten, validasi, dan logika penilaian beserta unit test selesai.
 - [x] Tahap 3 — Landing page dan komponen bersama selesai.
 - [x] Tahap 4 — Alur kuis dan state selesai.
-- [ ] Tahap 5 — Formulir, hasil, dan guard selesai.
+- [x] Tahap 5 — Formulir, hasil, dan guard selesai.
 - [ ] Tahap 6 — Pengujian alur, aksesibilitas, dan tampilan selesai.
 - [ ] Tahap 7 — Demo, screenshot, dan dokumentasi pengumpulan tersedia.
 
@@ -452,6 +452,21 @@ Tahap 5–7 belum dikerjakan. Perubahan tahap sebelumnya di folder kerja diperta
 - Verifikasi perilaku refresh sesuai ketetapan state sementara.
 
 **Selesai ketika:** alur landing → kuis → formulir → hasil berjalan penuh.
+
+**Status implementasi:** selesai. `ParticipantForm` memakai `TextField` dan validasi terpusat untuk nama serta email dummy. Error tampil pada field terkait dengan `aria-invalid`/`aria-describedby`, fokus berpindah ke field invalid pertama, dan data yang valid di-trim sebelum masuk ke Context. Tombol kembali membuka pertanyaan kedelapan tanpa menghapus pilihan.
+
+`QuizResult` menghitung hasil langsung dari jawaban terkini: sapaan, kategori utama, deskripsi, tiga tips, distribusi jumlah pilihan dan bar yang memiliki label aksesibel, keterangan seri, serta pengingat refleksi preferensi. Email tidak ditampilkan. `Ulangi Kuis` menghapus jawaban dan peserta; kembali ke beranda mempertahankan sesi.
+
+`QuizGuard` tidak merender isi halaman yang syaratnya belum terpenuhi dan menggunakan `router.replace`: jawaban belum lengkap menuju `/kuis`; hasil tanpa peserta valid menuju `/data-diri`. Refresh mengosongkan memori sehingga halaman terlindungi kembali ke kuis. Browser Back/Forward tetap memeriksa state terkini, termasuk ketika jawaban berubah dan peserta harus diisi ulang.
+
+Hasil verifikasi Tahap 5:
+
+- Lint, TypeScript, 37 unit test, dan build statis lulus.
+- Seluruh 21 pengujian Chromium lulus. Lima skenario baru memeriksa validasi/fokus/trim, hasil visual dan tiga tips/distribusi, pengulangan yang menghapus peserta, refresh hasil, kewajiban formulir ulang saat jawaban berubah, serta tombol kembali ke kuis.
+- Pengujian route disesuaikan dengan guard; akses langsung ke formulir dan hasil tanpa sesi mengarah ke kuis.
+- Tidak ada endpoint, database, pengiriman email, atau penyimpanan browser yang ditambahkan.
+
+Tahap 6 dan Tahap 7 belum dikerjakan pada commit ini.
 
 ### Tahap 6 — Pengujian dan perbaikan
 

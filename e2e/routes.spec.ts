@@ -3,8 +3,6 @@ import { expect, test } from "@playwright/test";
 const routes = [
   { path: "/", heading: "Kenali cara belajar yang terasa pas buatmu." },
   { path: "/kuis/", heading: "Kuis Gaya Belajar" },
-  { path: "/data-diri/", heading: "Data Diri" },
-  { path: "/hasil/", heading: "Hasil Kuis" },
 ];
 
 for (const { path, heading } of routes) {
@@ -19,6 +17,16 @@ for (const { path, heading } of routes) {
     await expect(
       page.getByRole("navigation", { name: "Navigasi utama" }),
     ).toBeVisible();
+  });
+}
+
+for (const path of ["/data-diri/", "/hasil/"]) {
+  test(`akses langsung ${path} tanpa sesi diarahkan ke kuis`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page).toHaveURL("http://127.0.0.1:4173/kuis/");
+    await expect(page.getByRole("heading", { level: 1, name: "Kuis Gaya Belajar" })).toBeVisible();
+    await expect(page.getByRole("textbox")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Hasil Kuis" })).toHaveCount(0);
   });
 }
 
