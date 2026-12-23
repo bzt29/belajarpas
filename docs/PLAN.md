@@ -33,7 +33,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 
 ### Checklist tahapan
 
-- [ ] Tahap 0 — Repository public, dokumen rencana, dan issue diterbitkan serta diverifikasi.
+- [x] Tahap 0 — Repository public, dokumen rencana, dan issue diterbitkan serta diverifikasi.
 - [ ] Tahap 1 — Fondasi Next.js dan empat route tersedia; build statis berhasil.
 - [ ] Tahap 2 — Konten, validasi, dan logika penilaian beserta unit test selesai.
 - [ ] Tahap 3 — Landing page dan komponen bersama selesai.
@@ -545,11 +545,11 @@ Lakukan pemeriksaan tampilan pada ukuran **360 × 800**, **768 × 1024**, dan **
 
 **Untuk permintaan repository dan issue:**
 
-- [ ] Repository public `bzt29/belajarpas` telah dibuat.
-- [ ] README dan dokumen rencana telah di-commit.
-- [ ] Satu issue memuat seluruh rencana dan checklist pengerjaan.
-- [ ] README menautkan issue sebenarnya.
-- [ ] Tautan repository dan issue telah diverifikasi dan diserahkan.
+- [x] Repository public `bzt29/belajarpas` telah dibuat.
+- [x] README dan dokumen rencana telah di-commit.
+- [x] Satu issue memuat seluruh rencana dan checklist pengerjaan.
+- [x] README menautkan issue sebenarnya.
+- [x] Tautan repository dan issue telah diverifikasi dan diserahkan.
 
 **Untuk aplikasi pada implementasi lanjutan:**
 

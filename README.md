@@ -4,12 +4,12 @@ Rencana aplikasi mini berbahasa Indonesia untuk siswa SMA dan mahasiswa: jawab 8
 
 ## Status
 
-Tahap saat ini adalah dokumentasi perencanaan. Aplikasi, pengujian, screenshot, dan demo belum dibuat. Pembuatan repository dan issue tidak berarti implementasi aplikasi sudah selesai.
+Tahap 0 selesai: repository public dan issue perencanaan telah dibuat serta diverifikasi. Aplikasi, pengujian, screenshot, dan demo belum dibuat. Pembuatan repository dan issue tidak berarti implementasi aplikasi sudah selesai.
 
 ## Rencana implementasi
 
 - [Rencana lengkap dan checklist implementasi](docs/PLAN.md)
-- Issue utama: tautan ditambahkan setelah issue berhasil dibuat.
+- [Issue utama: rencana lengkap dan checklist pengerjaan](https://github.com/bzt29/belajarpas/issues/1)
 
 Rencana mencakup spesifikasi landing page, empat route, isi 8 pertanyaan, penilaian dan skor seri, formulir dummy, struktur kode, pengujian, deployment, serta prompt untuk AI pelaksana.
 
