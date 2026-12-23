@@ -84,13 +84,19 @@ Susunan konten:
    - CTA utama: “Mulai Kuis”.
    - CTA sekunder: “Lihat Cara Kerja”, menuju bagian penjelasan pada halaman yang sama.
    - Ilustrasi sederhana berupa susunan kartu buku, headphone, dan aktivitas belajar.
-3. **Cara kerja:** jawab pertanyaan → isi nama dan email dummy → lihat hasil dan tips.
-4. **Tiga kategori:** pengantar singkat visual, auditori, dan kinestetik. Jangan menampilkan pemetaan pilihan jawaban kuis.
-5. **FAQ:** perlu akun, penggunaan data dummy, dan cara memahami hasil.
-6. **CTA penutup** menuju kuis.
-7. **Footer:** “BelajarPas adalah produk fiktif untuk demonstrasi.”
+3. **Masalah:** “Sudah belajar, tapi bingung memilih cara yang cocok?” Jelaskan kebingungan memilih catatan, penjelasan lisan, atau praktik, serta kebutuhan akan titik awal untuk mencoba strategi belajar.
+4. **Manfaat:** mengenali preferensi dari delapan jawaban, memperoleh tiga tips praktis, dan memulai tanpa akun dengan data contoh. Jangan menjanjikan peningkatan nilai atau menganggap kategori sebagai kemampuan tetap.
+5. **Cara kerja:** jawab pertanyaan → isi nama dan email dummy → lihat hasil dan tips.
+6. **Tiga kategori:** pengantar singkat visual, auditori, dan kinestetik. Jangan menampilkan pemetaan pilihan jawaban kuis.
+7. **FAQ:** perlu akun, penggunaan data dummy, dan cara memahami hasil.
+8. **CTA penutup** menuju kuis.
+9. **Footer:** “BelajarPas adalah produk fiktif untuk demonstrasi.”
 
 Jangan membuat testimoni, jumlah pengguna, logo mitra, atau klaim keberhasilan yang tidak memiliki dasar.
+
+**Alur pengunjung (syarat 3B):** buka landing page → lihat judul dan CTA awal → kenali masalah → pahami manfaat → baca cara kerja/FAQ → tekan “Mulai Kuis” → masuk pertanyaan pertama. CTA ditempatkan di header, pengantar, dan penutup, semuanya menuju kuis.
+
+**Catatan HP (syarat 3B):** tata letak satu kolom, pengantar dan CTA sebelum ilustrasi, teks dasar 16 px, tombol minimal 44 px, dan tanpa scroll horizontal pada lebar 360 px. Kerangka siap dikumpulkan tersedia pada bagian 3B dalam `docs/SUBMISSION.md`.
 
 ### 2.3 Halaman kuis
 

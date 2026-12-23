@@ -17,6 +17,7 @@ Pengujian fungsional dan tampilan selesai: 37 unit test dan 33 pengujian browser
 ## Rencana implementasi
 
 - [Paket pengumpulan: demo, 3 screenshot, langkah kerja, prompt, dan tools](docs/SUBMISSION.md)
+- [Bagian 3B: kerangka landing page, alur pengunjung, dan catatan HP](docs/SUBMISSION.md#3b-rencana-landing-page)
 - [Rencana lengkap dan checklist implementasi](docs/PLAN.md)
 - [Issue utama: rencana lengkap dan checklist pengerjaan](https://github.com/bzt29/belajarpas/issues/1)
 

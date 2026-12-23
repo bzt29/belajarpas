@@ -6,6 +6,24 @@ import { STYLE_DETAILS } from "@/features/quiz/data";
 import { LEARNING_STYLES, type LearningStyle } from "@/features/quiz/types";
 import { StartQuizLink } from "@/features/quiz/start-quiz-link";
 
+const BENEFITS = [
+  {
+    title: "Kenali preferensimu",
+    description:
+      "Refleksikan kebiasaanmu melalui 8 pertanyaan dan lihat ringkasan preferensi visual, auditori, atau kinestetik.",
+  },
+  {
+    title: "Bawa pulang tiga tips",
+    description:
+      "Dapatkan tiga ide praktis yang bisa langsung kamu coba pada sesi belajar berikutnya.",
+  },
+  {
+    title: "Mulai tanpa ribet",
+    description:
+      "Tidak perlu membuat akun. Gunakan nama dan email contoh, lalu lihat hasil dalam satu sesi.",
+  },
+] as const;
+
 const HOW_IT_WORKS_STEPS = [
   {
     number: "01",
@@ -72,6 +90,55 @@ export default function HomePage() {
         </div>
         <div className="lg:col-span-5">
           <HeroStudyIllustration />
+        </div>
+      </section>
+
+      <section
+        id="masalah"
+        aria-labelledby="judul-masalah"
+        className="grid grid-cols-1 gap-6 border-t border-slate-200 pt-12 lg:grid-cols-12 lg:gap-12 lg:pt-16"
+      >
+        <h2
+          id="judul-masalah"
+          className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:col-span-5"
+        >
+          Sudah belajar, tapi bingung memilih cara yang cocok?
+        </h2>
+        <div className="space-y-3 leading-relaxed text-slate-600 lg:col-span-7">
+          <p>
+            Kamu sudah punya materi, tapi bingung harus membaca catatan,
+            mendengar penjelasan, atau langsung berlatih. Meniru cara teman
+            belum tentu terasa nyaman untukmu.
+          </p>
+          <p>
+            BelajarPas memberi titik awal untuk merefleksikan kebiasaanmu dan
+            menemukan ide cara belajar yang bisa kamu coba.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="manfaat"
+        aria-labelledby="judul-manfaat"
+        className="border-t border-slate-200 pt-12 lg:pt-16"
+      >
+        <h2
+          id="judul-manfaat"
+          className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+        >
+          Apa yang kamu dapatkan dari BelajarPas?
+        </h2>
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {BENEFITS.map((benefit) => (
+            <Card key={benefit.title} as="article">
+              <h3 className="text-xl font-bold text-indigo-600">
+                {benefit.title}
+              </h3>
+              <p className="mt-3 leading-relaxed text-slate-600">
+                {benefit.description}
+              </p>
+            </Card>
+          ))}
         </div>
       </section>
 
