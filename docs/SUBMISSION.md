@@ -1,6 +1,6 @@
 # Pengumpulan BelajarPas — Kuis Gaya Belajar
 
-- Demo: [BelajarPas](https://bzt29.github.io/belajarpas/) — status publikasi sedang diverifikasi.
+- Demo aktif: [BelajarPas](https://bzt29.github.io/belajarpas/).
 - Kode: [repository public](https://github.com/bzt29/belajarpas).
 - Perencanaan: [GitHub issue](https://github.com/bzt29/belajarpas/issues/1) dan [PLAN.md](PLAN.md).
 
@@ -64,7 +64,11 @@ Instruksi pengguna diberikan bertahap: lanjut Tahap 1, Tahap 4, lalu “kerjakan
 - Tampilan diperiksa pada 360x800, 768x1024, dan 1440x900; alur keyboard juga diuji.
 - Tidak ditemukan console error, pageerror, atau hydration warning pada suite browser yang lulus.
 - Nama/email tidak dikirim ke backend atau disimpan dalam browser. Refresh menghapus sesi, sesuai rancangan.
-- Status demo dan hasil workflow publikasi akan dicatat setelah deployment benar-benar selesai.
+- [Workflow publikasi pertama](https://github.com/bzt29/belajarpas/actions/runs/51247073250) selesai sukses, termasuk verifikasi dan deployment.
+- Demo publik diverifikasi pada 23 Desember 2026 sekitar 11.30 WIB: HTTP 200, landing page, 8 pertanyaan, validasi formulir, hasil/tips/distribusi, guard, reset saat refresh, aset, dan tampilan mobile berjalan tanpa error browser.
+- Ketiga screenshot di atas diambil ulang langsung dari demo publik menggunakan Playwright dengan nama/email contoh.
+
+Seluruh fitur dan bahan wajib pengumpulan selesai. Tidak ada bagian dalam cakupan brief yang masih tertunda.
 
 ## Menjalankan dan mengambil ulang screenshot
 

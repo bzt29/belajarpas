@@ -1,16 +1,18 @@
 # BelajarPas — Kuis Gaya Belajar
 
-Aplikasi mini berbahasa Indonesia untuk siswa SMA dan mahasiswa yang sedang dikembangkan. Alur yang direncanakan: jawab 8 pertanyaan, isi nama dan email dummy, lalu lihat preferensi belajar visual, auditori, atau kinestetik beserta tips singkat.
+Aplikasi mini berbahasa Indonesia untuk siswa SMA dan mahasiswa: jawab 8 pertanyaan, isi nama dan email dummy, lalu lihat preferensi belajar visual, auditori, atau kinestetik beserta tips singkat.
+
+**[Coba demo BelajarPas](https://bzt29.github.io/belajarpas/)** · **[Bahan pengumpulan lengkap](docs/SUBMISSION.md)**
 
 ## Status
 
-Tahap 0 sampai Tahap 6 selesai. Landing page `/` dan komponen bersama sudah tersedia di `src/components`. Empat route (`/`, `/kuis`, `/data-diri`, `/hasil`) memakai layout bersama dan dapat diekspor menjadi HTML statis. Data pertanyaan, penilaian, state, formulir, hasil, guard, dan unit test tersedia di `src/features/quiz`.
+Tahap 0 sampai Tahap 7 selesai. Landing page `/` dan komponen bersama sudah tersedia di `src/components`. Empat route (`/`, `/kuis`, `/data-diri`, `/hasil`) memakai layout bersama dan diekspor menjadi HTML statis. Data pertanyaan, penilaian, state, formulir, hasil, guard, dan unit test tersedia di `src/features/quiz`.
 
 Halaman `/kuis` sudah interaktif: satu pertanyaan per layar, pilihan tunggal, indikator posisi, serta tombol maju dan mundur yang mempertahankan jawaban. Setelah delapan jawaban lengkap, tombol terakhir membuka `/data-diri`. Ketiga CTA “Mulai Kuis” selalu memulai sesi kosong. Navigasi biasa mempertahankan sesi, sedangkan refresh menghapus progres.
 
 Formulir `/data-diri` memvalidasi nama dan email dummy sebelum menampilkan hasil. Halaman `/hasil` menyapa peserta dan menampilkan kategori utama, tiga tips, distribusi jawaban, serta penjelasan jika skor seri. Guard mengarahkan sesi tanpa jawaban lengkap ke kuis dan hasil tanpa peserta valid ke formulir. Mengubah jawaban mewajibkan formulir diisi ulang; “Ulangi Kuis” menghapus seluruh sesi.
 
-Pengujian fungsional dan tampilan Tahap 6 selesai: 37 unit test dan 33 pengujian browser lulus. Deployment serta paket dokumentasi pengumpulan tetap menjadi Tahap 7; belum ada demo publik aktif.
+Pengujian fungsional dan tampilan selesai: 37 unit test dan 33 pengujian browser lulus. Demo GitHub Pages aktif dan sudah diuji langsung. Tiga screenshot, langkah kerja, prompt, tools, dan hasil validasi tersedia dalam dokumen pengumpulan.
 
 ## Rencana implementasi
 
@@ -79,13 +81,13 @@ Playwright menjalankan dan menghentikan preview secara otomatis; pastikan port 4
 
 ### Build GitHub Pages
 
-Workflow `.github/workflows/pages.yml` menjalankan lint, TypeScript, unit test, build lokal, dan pengujian browser pada pull request serta push ke `main`. Setelah verifikasi pada `main` lulus, workflow mengekspor build dengan prefix `/belajarpas` dan memublikasikannya melalui GitHub Pages. Publikasi pertama sedang diverifikasi; status final dicatat di dokumen pengumpulan.
+Workflow `.github/workflows/pages.yml` menjalankan lint, TypeScript, unit test, build lokal, dan pengujian browser pada pull request serta push ke `main`. Setelah verifikasi pada `main` lulus, workflow mengekspor build dengan prefix `/belajarpas` dan memublikasikannya melalui GitHub Pages. [Publikasi pertama](https://github.com/bzt29/belajarpas/actions/runs/51247073250) selesai sukses.
 
 ```bash
 GITHUB_PAGES=true npm run build
 ```
 
-Konfigurasi ini menambahkan prefix `/belajarpas` pada route dan aset. Build lokal biasa memakai prefix kosong. Jalankan kembali `npm run build` tanpa variabel tersebut sebelum memakai preview lokal biasa. Deployment otomatis baru dikerjakan pada Tahap 7; belum ada URL demo aktif yang diklaim.
+Konfigurasi ini menambahkan prefix `/belajarpas` pada route dan aset. Build lokal biasa memakai prefix kosong. Jalankan kembali `npm run build` tanpa variabel tersebut sebelum memakai preview lokal biasa. Deployment otomatis sudah aktif sejak Tahap 7.
 
 ### Pemeriksaan Tahap 1
 
@@ -123,7 +125,14 @@ API state tersedia melalui `useQuiz()`: `state`, `answerQuestion`, `setQuestionI
 - Skenario data dummy memastikan nama tetap berupa teks, email tidak muncul pada hasil/URL, tidak ada isian yang terkirim melalui request halaman, dan cookies/localStorage/sessionStorage kosong.
 - Build lokal dan GitHub Pages lulus. Tiga kategori dan dua pola seri, validasi, guard, pengulangan/history, serta refresh hasil juga diperiksa pada prefix `/belajarpas` melalui static server lokal.
 
-Deployment serta pemilihan screenshot dan paket dokumentasi pengumpulan belum dikerjakan. Tahap 5 dan Tahap 6 disimpan sebagai commit terpisah tanpa push.
+Pada akhir Tahap 6, commit Tahap 5 dan Tahap 6 disimpan terpisah secara lokal. Publikasi dilakukan pada Tahap 7.
+
+### Pengumpulan Tahap 7
+
+- Demo aktif: [bzt29.github.io/belajarpas](https://bzt29.github.io/belajarpas/).
+- [Bahan pengumpulan](docs/SUBMISSION.md) memuat 3 screenshot, langkah kerja, instruksi AI, tools, dan hasil pemeriksaan.
+- Screenshot berada di `docs/screenshots` dan diambil langsung dari demo publik. Script `npm run screenshots` dapat digunakan untuk mengambil ulang dari preview; gunakan `SCREENSHOT_BASE_URL=https://bzt29.github.io/belajarpas/ npm run screenshots` untuk mengambil dari demo.
+- Situs publik diverifikasi sekitar 11.30 WIB pada 23 Desember 2026: alur lengkap hingga hasil, guard, refresh, aset, dan mobile berjalan tanpa error browser.
 
 ## Proses dan tools
 
@@ -143,6 +152,10 @@ Instruksi pengguna untuk Tahap 5 dan 6:
 
 > selanjutnya kerjakan tahap 5 dan 6 kemudian commit per tahap
 
-Implementasi mengikuti [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Fitur dan verifikasi sampai Tahap 6 selesai. Deployment dan paket pengumpulan Tahap 7 belum dikerjakan. Setiap tahap dibuat sebagai commit tersendiri tanpa push.
+Instruksi pengguna untuk Tahap 7:
+
+> lanjut tahap 7 kerjakan dengan cepat deadline tugas sampai 12.00
+
+Implementasi mengikuti [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Seluruh tahap selesai. Commit implementasi dibuat per tahap; Tahap 7 memublikasikan aplikasi dan bahan pengumpulan ke GitHub.
 
 BelajarPas adalah produk fiktif untuk demonstrasi.

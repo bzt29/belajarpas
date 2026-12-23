@@ -1,10 +1,12 @@
 # BelajarPas — Rencana Pengembangan dan GitHub Issue
 
+**Status akhir:** seluruh Tahap 0–7 selesai. [Demo publik](https://bzt29.github.io/belajarpas/) sudah diuji; [bahan pengumpulan](SUBMISSION.md) berisi tiga screenshot, langkah kerja, prompt, tools, dan hasil pemeriksaan.
+
 ## 1. Tujuan, keputusan, dan hasil yang diserahkan
 
 Membuat **BelajarPas — Kuis Gaya Belajar**, aplikasi web berbahasa Indonesia untuk siswa SMA dan mahasiswa. Pengguna mengerjakan 8 pertanyaan, mengisi nama dan email dummy, lalu memperoleh hasil visual, auditori, atau kinestetik beserta tips singkat.
 
-**Permintaan saat ini:** menyiapkan repository GitHub baru dan memasukkan rencana lengkap ini ke satu issue. Implementasi aplikasi dijelaskan sebagai pekerjaan lanjutan, bukan otomatis dikerjakan saat membuat repository.
+**Permintaan awal perencanaan:** menyiapkan repository GitHub baru dan memasukkan rencana lengkap ini ke satu issue. Implementasi aplikasi kemudian dikerjakan bertahap berdasarkan instruksi lanjutan pengguna.
 
 **Kondisi saat perencanaan:** folder proyek kosong; akun GitHub aktif adalah `bzt29`; nama repository `belajarpas` belum terpakai. Checklist di bawah menjadi sumber status pengerjaan setelah rencana dipublikasikan.
 
@@ -40,7 +42,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 - [x] Tahap 4 — Alur kuis dan state selesai.
 - [x] Tahap 5 — Formulir, hasil, dan guard selesai.
 - [x] Tahap 6 — Pengujian alur, aksesibilitas, dan tampilan selesai.
-- [ ] Tahap 7 — Demo, screenshot, dan dokumentasi pengumpulan tersedia.
+- [x] Tahap 7 — Demo, screenshot, dan dokumentasi pengumpulan tersedia.
 
 ## 2. Spesifikasi produk dan desain
 
@@ -494,7 +496,15 @@ Tahap 7 tetap belum dikerjakan: belum ada deployment atau tautan demo aktif, dan
 
 ### Tahap 7 — Demo dan dokumentasi pengumpulan
 
-**Progres publikasi:** workflow GitHub Actions, script screenshot, tiga screenshot, dan `docs/SUBMISSION.md` sudah disiapkan. GitHub Pages menggunakan mode workflow; status selesai baru ditandai setelah deployment dan alur pada URL publik berhasil diperiksa.
+**Status implementasi:** selesai. Workflow GitHub Actions menjalankan pemeriksaan sebelum publikasi ke GitHub Pages. Tiga screenshot tersimpan di `docs/screenshots`; script pengambilan ulang dan `docs/SUBMISSION.md` tersedia. Screenshot diambil ulang langsung dari situs publik menggunakan data contoh.
+
+Hasil verifikasi Tahap 7:
+
+- [Workflow publikasi pertama](https://github.com/bzt29/belajarpas/actions/runs/51247073250) selesai sukses: job verifikasi dan deployment lulus.
+- Demo publik merespons HTTP 200 dan konten landing page sesuai.
+- Alur browser pada URL publik diperiksa langsung: landing → 8 pertanyaan → validasi formulir → hasil/tips/distribusi. Guard, refresh, aset, serta tampilan mobile berjalan tanpa console error atau pageerror.
+- Tiga screenshot, langkah menjalankan aplikasi, ringkasan proses, instruksi AI, tools, serta batasan disusun dalam dokumen pengumpulan.
+- Verifikasi publik selesai sekitar 11.30 WIB pada 23 Desember 2026, sebelum tenggat 12.00 WIB. Seluruh kebutuhan dalam cakupan brief selesai.
 
 Konfigurasi Next.js:
 
@@ -524,7 +534,7 @@ Workflow GitHub Actions:
 4. Berikan izin `pages: write` dan `id-token: write` hanya pada job deployment.
 5. Setelah deploy, periksa landing page, navigasi, aset, dan refresh route pada URL sebenarnya.
 
-Target alamat demo: `https://bzt29.github.io/belajarpas/`. Alamat ini baru dinyatakan aktif setelah deployment berhasil.
+Demo aktif: [https://bzt29.github.io/belajarpas/](https://bzt29.github.io/belajarpas/), sudah diverifikasi setelah deployment berhasil.
 
 Dokumentasi pengumpulan harus berisi:
 
@@ -640,6 +650,6 @@ Lakukan pemeriksaan tampilan pada ukuran **360 × 800**, **768 × 1024**, dan **
 - [x] Tidak ada backend atau penyimpanan data peserta.
 - [x] Lint, typecheck, unit test, pengujian browser, dan build lulus.
 - [x] Tampilan mobile dan navigasi keyboard diperiksa.
-- [ ] Demo GitHub Pages dapat dicoba.
-- [ ] Tiga screenshot dan dokumentasi proses tersedia.
+- [x] Demo GitHub Pages dapat dicoba.
+- [x] Tiga screenshot dan dokumentasi proses tersedia.
 - [x] Status penyelesaian dilaporkan sesuai kondisi sebenarnya.
