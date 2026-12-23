@@ -494,6 +494,8 @@ Tahap 7 tetap belum dikerjakan: belum ada deployment atau tautan demo aktif, dan
 
 ### Tahap 7 — Demo dan dokumentasi pengumpulan
 
+**Progres publikasi:** workflow GitHub Actions, script screenshot, tiga screenshot, dan `docs/SUBMISSION.md` sudah disiapkan. GitHub Pages menggunakan mode workflow; status selesai baru ditandai setelah deployment dan alur pada URL publik berhasil diperiksa.
+
 Konfigurasi Next.js:
 
 ```ts

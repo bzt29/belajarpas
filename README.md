@@ -14,6 +14,7 @@ Pengujian fungsional dan tampilan Tahap 6 selesai: 37 unit test dan 33 pengujian
 
 ## Rencana implementasi
 
+- [Paket pengumpulan: demo, 3 screenshot, langkah kerja, prompt, dan tools](docs/SUBMISSION.md)
 - [Rencana lengkap dan checklist implementasi](docs/PLAN.md)
 - [Issue utama: rencana lengkap dan checklist pengerjaan](https://github.com/bzt29/belajarpas/issues/1)
 
@@ -63,6 +64,7 @@ Buka [localhost:4173](http://localhost:4173). Preview menyajikan folder `out`; `
 | `npm run typecheck` | Menyiapkan tipe route Next.js dan memeriksa TypeScript |
 | `npm test` | Menjalankan unit test di dalam `src` |
 | `npm run test:e2e` | Membuat build baru lalu memeriksa route, landing page, dan alur kuis di Chromium |
+| `npm run screenshots` | Mengambil tiga screenshot dari preview yang sudah berjalan |
 
 Unit test logika kuis berada di `src/features/quiz/*.test.ts`. Vitest hanya mencari unit test dalam `src`, sehingga tidak menjalankan test Playwright.
 
@@ -76,6 +78,8 @@ npm run test:e2e
 Playwright menjalankan dan menghentikan preview secara otomatis; pastikan port 4173 tidak sedang digunakan preview lain.
 
 ### Build GitHub Pages
+
+Workflow `.github/workflows/pages.yml` menjalankan lint, TypeScript, unit test, build lokal, dan pengujian browser pada pull request serta push ke `main`. Setelah verifikasi pada `main` lulus, workflow mengekspor build dengan prefix `/belajarpas` dan memublikasikannya melalui GitHub Pages. Publikasi pertama sedang diverifikasi; status final dicatat di dokumen pengumpulan.
 
 ```bash
 GITHUB_PAGES=true npm run build
