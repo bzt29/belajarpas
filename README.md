@@ -4,9 +4,9 @@ Aplikasi mini berbahasa Indonesia untuk siswa SMA dan mahasiswa yang sedang dike
 
 ## Status
 
-Tahap 0 dan Tahap 1 selesai. Fondasi Next.js dan empat route sementara sudah tersedia: `/`, `/kuis`, `/data-diri`, dan `/hasil`. Semua memakai layout bersama dan dapat diekspor menjadi HTML statis.
+Tahap 0 sampai Tahap 2 selesai. Fondasi Next.js dan empat route sementara tersedia. Data delapan pertanyaan, deskripsi dan tips kategori, penilaian, validasi formulir, dan unit test tersedia di `src/features/quiz`. Semua route dapat diekspor menjadi HTML statis.
 
-Kuis, formulir, penilaian, hasil sebenarnya, dan guard route belum diimplementasikan. Landing page lengkap, deployment, serta screenshot pengumpulan mengikuti tahap berikutnya. Halaman sementara menyatakan keterbatasan ini secara langsung.
+Landing page lengkap, komponen bersama, kuis interaktif, formulir, hasil sebenarnya, guard route, dan deployment mengikuti tahap berikutnya. Empat route masih berupa halaman sementara.
 
 ## Rencana implementasi
 
@@ -60,7 +60,7 @@ Buka [localhost:4173](http://localhost:4173). Preview menyajikan folder `out`; `
 | `npm test` | Menjalankan unit test di dalam `src` |
 | `npm run test:e2e` | Membuat build baru lalu memeriksa route dan navigasi di Chromium |
 
-Pada Tahap 1 belum ada unit test logika kuis. Script Vitest memakai `--passWithNoTests` sehingga runner dapat disiapkan tanpa menambahkan test kosong. Hapus flag ini saat unit test sesungguhnya ditambahkan pada Tahap 2. Vitest hanya mencari unit test dalam `src`, sehingga tidak menjalankan test Playwright.
+Unit test logika kuis berada di `src/features/quiz/*.test.ts`. Flag sementara `--passWithNoTests` sudah dihapus. Vitest hanya mencari unit test dalam `src`, sehingga tidak menjalankan test Playwright.
 
 Sebelum menjalankan pengujian browser untuk pertama kali:
 
@@ -95,10 +95,10 @@ Perencanaan dan fondasi aplikasi dikerjakan dengan bantuan Codex. Tools yang dig
 
 Scaffold dibuat dalam direktori sementara, lalu dipindahkan tanpa menimpa README, dokumen rencana, atau riwayat Git. Pilihan scaffold: TypeScript, Tailwind CSS, ESLint, App Router, `src`, alias `@/*`, npm, tanpa React Compiler, Cache Components, dan agent feedback.
 
-Instruksi utama pengguna untuk tahap ini:
+Instruksi awal pengguna untuk Tahap 1:
 
 > /home/bezethade/Documents/project/belajarpas/docs/PLAN.md — oke lanjutkan tahap 1 nya duluu
 
-Implementasi mengikuti prompt utama dan instruksi satu tahap dalam [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap berikutnya adalah data pertanyaan, validasi, dan penilaian; belum dikerjakan pada perubahan ini.
+Implementasi mengikuti prompt utama dan instruksi satu tahap dalam [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap berikutnya adalah landing page dan komponen bersama; belum dikerjakan pada perubahan ini.
 
 BelajarPas adalah produk fiktif untuk demonstrasi.

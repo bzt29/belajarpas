@@ -35,7 +35,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 
 - [x] Tahap 0 — Repository public, dokumen rencana, dan issue diterbitkan serta diverifikasi.
 - [x] Tahap 1 — Fondasi Next.js dan empat route tersedia; build statis berhasil.
-- [ ] Tahap 2 — Konten, validasi, dan logika penilaian beserta unit test selesai.
+- [x] Tahap 2 — Konten, validasi, dan logika penilaian beserta unit test selesai.
 - [ ] Tahap 3 — Landing page dan komponen bersama selesai.
 - [ ] Tahap 4 — Alur kuis dan state selesai.
 - [ ] Tahap 5 — Formulir, hasil, dan guard selesai.
@@ -390,6 +390,13 @@ Petunjuk menjalankan aplikasi, pengujian, dan batas implementasi tersedia pada R
 - Pastikan mengganti jawaban tidak menambah total poin menjadi sembilan.
 
 **Selesai ketika:** seluruh skenario logika lulus tanpa memerlukan browser.
+
+**Status implementasi:** selesai. Tipe, data 8 pertanyaan, deskripsi dan tips kategori, validasi kelengkapan, perhitungan skor dengan penentuan seri, validasi formulir, dan unit test tersedia di `src/features/quiz`. Flag sementara `--passWithNoTests` sudah dihapus dari script `test`. Komponen UI, provider, reducer, formulir, halaman hasil, dan guard route belum dikerjakan (Tahap 3 hingga Tahap 5).
+
+Hasil verifikasi Tahap 2:
+
+- `npm test` lulus: 3 file test, 22 skenario unit test tanpa `--passWithNoTests`.
+- `npm run lint`, `npm run typecheck`, dan `npm run build` lulus.
 
 ### Tahap 3 — Landing page dan komponen bersama
 
