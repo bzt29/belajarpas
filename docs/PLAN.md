@@ -34,7 +34,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 ### Checklist tahapan
 
 - [x] Tahap 0 — Repository public, dokumen rencana, dan issue diterbitkan serta diverifikasi.
-- [ ] Tahap 1 — Fondasi Next.js dan empat route tersedia; build statis berhasil.
+- [x] Tahap 1 — Fondasi Next.js dan empat route tersedia; build statis berhasil.
 - [ ] Tahap 2 — Konten, validasi, dan logika penilaian beserta unit test selesai.
 - [ ] Tahap 3 — Landing page dan komponen bersama selesai.
 - [ ] Tahap 4 — Alur kuis dan state selesai.
@@ -366,11 +366,27 @@ Next.js memisahkan pemeriksaan lint dari build, sehingga keduanya harus dijalank
 
 **Selesai ketika:** empat route bisa dibuka dan build statis berhasil.
 
+**Status implementasi:** selesai. Empat route masih berupa halaman sementara; fitur kuis, formulir, hasil, dan guard belum dibuat.
+
+Hasil verifikasi Tahap 1:
+
+- Instalasi ulang menggunakan `npm ci` berhasil; `package-lock.json` disertakan.
+- `npm run lint` dan `npm run typecheck` lulus.
+- Build statis lokal dan build dengan `GITHUB_PAGES=true` berhasil.
+- Empat route lokal merespons HTTP 200.
+- Pada prefix `/belajarpas`, empat route, seluruh tautan internal, dan sembilan aset CSS/JavaScript/ikon berhasil diperiksa melalui static server sementara.
+- Lima smoke test Playwright Chromium lulus, mencakup akses langsung ke empat route dan navigasi antarrute.
+- Konfigurasi Vitest siap; belum ada unit test. Flag sementara `--passWithNoTests` digunakan secara eksplisit dan tidak dihitung sebagai pengujian logika kuis.
+- React Compiler dan Cache Components nonaktif. Font menggunakan font sistem dan preview menyajikan folder `out`.
+
+Petunjuk menjalankan aplikasi, pengujian, dan batas implementasi tersedia pada README. Tahap 2–7 belum dikerjakan.
+
 ### Tahap 2 — Data dan logika penilaian
 
 - Implementasikan tipe, delapan pertanyaan, deskripsi, dan tips sesuai bagian 3.
 - Implementasikan validasi kelengkapan, penilaian, penanganan seri, dan validasi formulir.
 - Tambahkan unit test untuk perhitungan dan aturan seri sebelum menghubungkannya ke UI.
+- Setelah unit test sesungguhnya tersedia, hapus flag sementara `--passWithNoTests` dari script `test`.
 - Pastikan mengganti jawaban tidak menambah total poin menjadi sembilan.
 
 **Selesai ketika:** seluruh skenario logika lulus tanpa memerlukan browser.
