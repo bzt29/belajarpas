@@ -4,9 +4,9 @@ Aplikasi mini berbahasa Indonesia untuk siswa SMA dan mahasiswa yang sedang dike
 
 ## Status
 
-Tahap 0 sampai Tahap 2 selesai. Fondasi Next.js dan empat route sementara tersedia. Data delapan pertanyaan, deskripsi dan tips kategori, penilaian, validasi formulir, dan unit test tersedia di `src/features/quiz`. Semua route dapat diekspor menjadi HTML statis.
+Tahap 0 sampai Tahap 3 selesai. Landing page `/` dan komponen bersama sudah tersedia di `src/components`. Empat route (`/`, `/kuis`, `/data-diri`, `/hasil`) memakai layout bersama dan dapat diekspor menjadi HTML statis. Data pertanyaan, deskripsi/tips kategori, logika penilaian, validasi formulir, dan unit test tersedia di `src/features/quiz`.
 
-Landing page lengkap, komponen bersama, kuis interaktif, formulir, hasil sebenarnya, guard route, dan deployment mengikuti tahap berikutnya. Empat route masih berupa halaman sementara.
+Provider/reducer kuis, pertanyaan interaktif, formulir, halaman hasil sebenarnya, guard route, deployment, serta screenshot pengumpulan mengikuti tahap berikutnya. Halaman `/kuis`, `/data-diri`, dan `/hasil` masih sementara dan menyatakan keterbatasan ini secara langsung.
 
 ## Rencana implementasi
 
@@ -58,9 +58,9 @@ Buka [localhost:4173](http://localhost:4173). Preview menyajikan folder `out`; `
 | `npm run lint` | Memeriksa kode dengan ESLint CLI |
 | `npm run typecheck` | Menyiapkan tipe route Next.js dan memeriksa TypeScript |
 | `npm test` | Menjalankan unit test di dalam `src` |
-| `npm run test:e2e` | Membuat build baru lalu memeriksa route dan navigasi di Chromium |
+| `npm run test:e2e` | Membuat build baru lalu memeriksa route dan landing page di Chromium |
 
-Unit test logika kuis berada di `src/features/quiz/*.test.ts`. Flag sementara `--passWithNoTests` sudah dihapus. Vitest hanya mencari unit test dalam `src`, sehingga tidak menjalankan test Playwright.
+Unit test logika kuis berada di `src/features/quiz/*.test.ts`. Vitest hanya mencari unit test dalam `src`, sehingga tidak menjalankan test Playwright.
 
 Sebelum menjalankan pengujian browser untuk pertama kali:
 
@@ -99,6 +99,6 @@ Instruksi awal pengguna untuk Tahap 1:
 
 > /home/bezethade/Documents/project/belajarpas/docs/PLAN.md — oke lanjutkan tahap 1 nya duluu
 
-Implementasi mengikuti prompt utama dan instruksi satu tahap dalam [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap berikutnya adalah landing page dan komponen bersama; belum dikerjakan pada perubahan ini.
+Implementasi mengikuti prompt utama dan instruksi satu tahap dalam [dokumen rencana](docs/PLAN.md#prompt-utama-untuk-ai-pelaksana). Tahap berikutnya adalah alur kuis dan state; belum dikerjakan pada perubahan ini.
 
 BelajarPas adalah produk fiktif untuk demonstrasi.

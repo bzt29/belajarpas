@@ -36,7 +36,7 @@ GitHub Pages tersedia untuk repository public pada GitHub Free. [Dokumentasi Git
 - [x] Tahap 0 — Repository public, dokumen rencana, dan issue diterbitkan serta diverifikasi.
 - [x] Tahap 1 — Fondasi Next.js dan empat route tersedia; build statis berhasil.
 - [x] Tahap 2 — Konten, validasi, dan logika penilaian beserta unit test selesai.
-- [ ] Tahap 3 — Landing page dan komponen bersama selesai.
+- [x] Tahap 3 — Landing page dan komponen bersama selesai.
 - [ ] Tahap 4 — Alur kuis dan state selesai.
 - [ ] Tahap 5 — Formulir, hasil, dan guard selesai.
 - [ ] Tahap 6 — Pengujian alur, aksesibilitas, dan tampilan selesai.
@@ -407,6 +407,14 @@ Hasil verifikasi Tahap 2:
 - Periksa tampilan mobile sebelum melanjutkan.
 
 **Selesai ketika:** landing page lengkap, responsif, dan tidak memiliki tombol tanpa fungsi.
+
+**Status implementasi:** selesai. Komponen bersama tersedia di `src/components` (`SiteHeader`, `SiteFooter`, `Button`/`ButtonLink`, `Card`, `TextField`, `LearningStyleMotif`, `HeroStudyIllustration`). Landing page `/` memuat header, hero dua kolom dengan ilustrasi susunan kartu, cara kerja, tiga kategori tanpa pemetaan jawaban kuis, FAQ tiga pertanyaan, CTA penutup, dan footer, tetap sebagai Server Component. Route `/kuis`, `/data-diri`, dan `/hasil` masih berupa halaman sementara (Tahap 4 dan Tahap 5).
+
+Hasil verifikasi Tahap 3:
+
+- `npm run lint`, `npm run typecheck`, `npm test` (22 test lulus), dan `npm run build` lulus.
+- Delapan pengujian Playwright Chromium lulus: akses langsung empat route, anchor `Cara Kerja`, pembukaan FAQ, semua tombol `Mulai Kuis`, tautan logo `BelajarPas`, tinggi tap target minimal 44 px, dan nol scroll horizontal pada 360x800, 768x1024, dan 1440x900.
+- Tangkapan layar penuh 360x800 dan 1440x900 diperiksa langsung tanpa console error atau pageerror.
 
 ### Tahap 4 — Alur kuis
 
